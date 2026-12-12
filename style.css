@@ -19,3 +19,14 @@ body {
   font-size: 1.2rem;
   cursor: pointer;
 }
+
+.name {
+  color: steelblue;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.posts {
+  color: #444;
+  font-size: 0.9rem;
+}

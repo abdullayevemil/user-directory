@@ -1,4 +1,4 @@
-export const KEYS = { users: "ud-users", favs: "ud-favs" };
+export const KEYS = { users: "ud-users", favs: "ud-favs", posts: "ud-posts-" };
 const MAX_AGE = 10 * 60 * 1000;
 
 export function load(key, fallback) {
