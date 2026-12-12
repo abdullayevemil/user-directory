@@ -1,0 +1,9 @@
+{
+  "name": "user-directory",
+  "version": "1.0.0",
+  "description": "Search users, save favorites and read their posts",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
