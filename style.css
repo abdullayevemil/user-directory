@@ -21,6 +21,10 @@ body {
 }
 
 .name {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
   color: steelblue;
   cursor: pointer;
   text-decoration: underline;

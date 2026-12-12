@@ -16,9 +16,12 @@ export function renderUsers(users, favs, openId, posts) {
     const btn = document.createElement("button");
     btn.className = "fav";
     btn.textContent = favs.includes(u.id) ? "★" : "☆";
-    const name = document.createElement("span");
+    btn.setAttribute("aria-label", `Favorite ${u.name}`);
+    btn.setAttribute("aria-pressed", String(favs.includes(u.id)));
+    const name = document.createElement("button");
     name.className = "name";
     name.textContent = u.name;
+    name.setAttribute("aria-expanded", String(u.id === openId));
     const info = document.createElement("span");
     info.textContent = ` - ${u.email} (${u.city})`;
     li.append(btn, " ", name, info);

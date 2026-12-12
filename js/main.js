@@ -51,12 +51,13 @@ async function showPosts(id) {
   render();
 }
 
-document.getElementById("list").addEventListener("click", (e) => {
+document.getElementById("list").addEventListener("click", async (e) => {
   const li = e.target.closest("li[data-id]");
   if (!li) return;
   const id = Number(li.dataset.id);
   if (e.target.matches(".name")) {
-    showPosts(id);
+    await showPosts(id);
+    document.querySelector(`[data-id="${id}"] .name`)?.focus();
     return;
   }
   if (!e.target.matches(".fav")) return;
@@ -65,6 +66,7 @@ document.getElementById("list").addEventListener("click", (e) => {
     : [...state.favs, id];
   save(KEYS.favs, state.favs);
   render();
+  document.querySelector(`[data-id="${id}"] .fav`)?.focus();
 });
 
 const refreshBtn = document.getElementById("refresh");
