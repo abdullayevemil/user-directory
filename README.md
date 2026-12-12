@@ -22,4 +22,4 @@ npm run dev
 
 **Which SDLC phase was the hardest for you, and why?**
 
-Deployment was the hardest phase. The app already worked on my computer, but the live site needed more than working code: the correct `base` path in Vite, the API URL in an environment file, and a workflow that deploys only after lint, tests and build pass. A mistake in any of these only shows up after the push, so it takes longer to find than a normal bug.
+For me the hardest phase was deployment. The app worked on my computer, but putting it online needed extra steps. I had to set the right `base` path in Vite, put the API link in an env file and write the GitHub Actions file. It was also slower, because I had to push and wait to see if everything worked.
