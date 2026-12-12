@@ -1,4 +1,4 @@
-const API = "https://jsonplaceholder.typicode.com";
+const API = import.meta.env.VITE_API_URL;
 
 export async function getPosts(userId) {
   const res = await fetch(`${API}/posts?userId=${userId}`);
