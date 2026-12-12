@@ -1,4 +1,5 @@
 import { getUsers } from "./api.js";
+import { filterUsers } from "./filter.js";
 import { getPosts } from "./posts.js";
 import { KEYS, load, save, saveCache, loadCache } from "./storage.js";
 import { renderUsers, showMessage } from "./ui.js";
@@ -12,17 +13,12 @@ const state = {
   posts: null,
 };
 
-function visibleUsers() {
-  return state.users
-    .filter((u) => u.name.toLowerCase().includes(state.search))
-    .filter((u) => !state.favOnly || state.favs.includes(u.id));
-}
-
+const visibleUsers = () => filterUsers(state.users, state);
 const render = () =>
   renderUsers(visibleUsers(), state.favs, state.openId, state.posts);
 
 document.getElementById("search").addEventListener("input", (e) => {
-  state.search = e.target.value.trim().toLowerCase();
+  state.search = e.target.value;
   render();
 });
 
